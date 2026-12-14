@@ -15,7 +15,8 @@ jobs:
           curl -fL http://mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz -o /tmp/alarm.tgz
           sudo mkdir -p /arch
           sudo tar -xzf /tmp/alarm.tgz -C /arch
-          sudo cp /etc/resolv.conf /arch/etc/resolv.conf
+          printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' | sudo tee /arch/etc/resolv.conf >/dev/null
+          sudo mount --rbind /run /arch/run || true
           sudo mount -t proc proc /arch/proc || true
           sudo mount --rbind /sys /arch/sys || true
           sudo mount --rbind /dev /arch/dev || true
