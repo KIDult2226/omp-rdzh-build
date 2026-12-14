@@ -33,7 +33,7 @@ for pair in "libavcodec libavcodec.so.63" "libavutil libavutil.so.61" "libavform
 done
 export VCPKG_ROOT=/tmp/vcpkg
 cd src
-CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_BUILD_JOBS=$(nproc) \
+CC=clang CXX=clang++ CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_BUILD_JOBS=$(nproc) \
   cargo build --release --lib --features flutter,linux-pkg-config,hwcodec,drm
 cp target/release/librustdesk.so /ci/librustdesk.so
 ls -la /ci/librustdesk.so
